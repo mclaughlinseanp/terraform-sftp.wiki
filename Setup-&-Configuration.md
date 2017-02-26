@@ -52,3 +52,27 @@ b. sftp_users: Your users, passwords and root folder assignments - NOTE: To gene
 c. sftp_user_groupN: At the minute it supports these 3 user groups only - you can modify the roles/sftp/main.yml to add/remove or change name of these user groups - this will be imporved in a future commit
 4. Finally you need to use ansible-vault to encrypt the sensitive info contained in all of the vault.yml files under the group_vars folder - keep note of the password as it will be needed later
 5. Run "sudo rsync -r /vagrant/ansible /vagrant_local_sync/ansible" to sync all the updated files
+
+## Provision on Vagrant
+
+Note: DO NOT run this on your local machine if using Mac and Linx, only target a vagrant VM as it will configure the environment with SFTP access
+
+1. Execute **"run-playbook.sh local ##ansible-vault-password##"** from the /vagrant_local_sync/ansible folder - this will provision the local vagrant host
+
+
+## Provision on AWS
+
+1. Run **"cd /vagrant_local_sync/terraform"** to change to the local sync of the folder
+2. Run **"sudo terraform apply -var-file=modules.tfvars"** from the terraform folder - this will provision the VPC and EC2 Instance on AWS
+3. Update the **ansible/inventory** file: 
+a. Set the IP address of the 'sftpserver-aws' instance:
+b. Set the private key file **~/.ssh/##key-pair-name##_id_rsa** of the key pair created during Terraform Configuration
+4. Run **"sudo rsync -r /vagrant/ansible /vagrant_local_sync"** to sync all the updated files
+5. Run **"cd /vagrant_local_sync/ansible"** to change to the local sync of the folder
+6. Execute **"./run-playbook.sh aws ##ansible-vault-password##"** from the ansible folder - this will provision the server on AWS
+
+
+## Potential Issues & Workarounds
+
+1. IP address used in vagrant file already allocated to another machine on your network - fix is to change the IP in the Vagrantfile and the ansible inventory file
+2. You may need to convert Windows line endings to Unix for all files depending on your git checkout settings - Run "find . -type f -print0 | xargs -0 dos2unix" at the repo root
