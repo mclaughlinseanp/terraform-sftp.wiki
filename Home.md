@@ -1,1 +1,1 @@
-Welcome to the terraform-sftp wiki!
+Please see https://github.com/mclaughlinseanp/terraform-sftp/wiki/Setup-&-Configuration
